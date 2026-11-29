@@ -1,0 +1,101 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/player/movement_state_machine.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/states/state_idle.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/states/state_running.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/states/state_jumping.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/player/states/state_falling.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/player/states/state_swinging.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/player/states/state_wall_running.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/player/states/state_wall_climbing.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/player/states/state_web_zipping.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/player/states/state_landing.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/player/swing_controller.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/player/wall_traversal_controller.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/player/hero_visual_rig.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/player/web_line_renderer.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/combat/combat_controller.gd" id="18"]
+
+[ext_resource type="Script" path="res://scripts/player/traversal_effects.gd" id="19"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.42
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 11
+floor_max_angle = 0.872665
+floor_snap_length = 0.25
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="HeroVisualRig" type="Node3D" parent="."]
+script = ExtResource("16")
+
+[node name="WebLineRenderer" type="Node3D" parent="."]
+script = ExtResource("17")
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="MovementStateMachine" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Idle" type="Node" parent="MovementStateMachine"]
+script = ExtResource("4")
+
+[node name="Running" type="Node" parent="MovementStateMachine"]
+script = ExtResource("5")
+
+[node name="Jumping" type="Node" parent="MovementStateMachine"]
+script = ExtResource("6")
+
+[node name="Falling" type="Node" parent="MovementStateMachine"]
+script = ExtResource("7")
+
+[node name="Swinging" type="Node" parent="MovementStateMachine"]
+script = ExtResource("8")
+
+[node name="WallRunning" type="Node" parent="MovementStateMachine"]
+script = ExtResource("9")
+
+[node name="WallClimbing" type="Node" parent="MovementStateMachine"]
+script = ExtResource("10")
+
+[node name="WebZipping" type="Node" parent="MovementStateMachine"]
+script = ExtResource("11")
+
+[node name="Landing" type="Node" parent="MovementStateMachine"]
+script = ExtResource("12")
+
+[node name="SwingController" type="Node" parent="."]
+script = ExtResource("13")
+
+[node name="WallTraversalController" type="Node" parent="."]
+script = ExtResource("14")
+
+[node name="CombatController" type="Node" parent="."]
+script = ExtResource("18")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+script = ExtResource("15")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+collision_mask = 32
+spring_length = 4.6
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+current = true
+fov = 72.0
+far = 800.0
+
+[node name="TraversalEffects" type="Node3D" parent="."]
+script = ExtResource("19")

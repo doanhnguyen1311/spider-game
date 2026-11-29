@@ -1,0 +1,19 @@
+class_name PhysicsLayers
+extends RefCounted
+
+## Bitmask constants for 3D physics collision layers and masks.
+
+const LAYER_WORLD: int = 1 << 0
+const LAYER_BUILDING: int = 1 << 1
+const LAYER_PLAYER: int = 1 << 2
+const LAYER_ENEMY: int = 1 << 3
+const LAYER_INTERACTABLE: int = 1 << 4
+const LAYER_CAMERA_OCCLUDER: int = 1 << 5
+
+const MASK_BUILDING_STATIC: int = LAYER_WORLD | LAYER_BUILDING | LAYER_CAMERA_OCCLUDER
+const MASK_GROUND_STATIC: int = LAYER_WORLD | LAYER_CAMERA_OCCLUDER
+const MASK_PLAYER_COLLISION: int = LAYER_WORLD | LAYER_BUILDING | LAYER_ENEMY
+const MASK_ENEMY_COLLISION: int = LAYER_WORLD | LAYER_BUILDING | LAYER_PLAYER | LAYER_ENEMY
+const MASK_WEB_ATTACH: int = LAYER_BUILDING
+const MASK_WEB_ZIP: int = LAYER_WORLD | LAYER_BUILDING
+const MASK_CAMERA_SPRING: int = LAYER_CAMERA_OCCLUDER

@@ -1,0 +1,55 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_root.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/game_events.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/environment_controller.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/city_generator.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/world/traffic_pedestrian_sim.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/audio/audio_manager.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/npc/npc_controller.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/missions/mission_manager.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/core/progression_system.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/core/performance_monitor.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="14"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1")
+
+[node name="GameEvents" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="EnvironmentController" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="CityGenerator" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="TrafficPedestrianSim" type="Node3D" parent="."]
+script = ExtResource("5")
+
+[node name="AudioManager" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="NPCController" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="MissionManager" type="Node3D" parent="."]
+script = ExtResource("9")
+
+[node name="ProgressionSystem" type="Node" parent="."]
+script = ExtResource("10")
+
+[node name="PerformanceMonitor" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="Player" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="GameHUD" parent="." instance=ExtResource("12")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("14")]
